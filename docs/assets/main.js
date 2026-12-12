@@ -204,16 +204,16 @@ class Board {
         map: tex, transparent: true, depthWrite: false,
         opacity: 0.24 + Math.random() * 0.34
       });
-      const w = 0.7 + Math.random() * 0.75;
+      const w = 0.62 + Math.random() * 0.58;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
 
       // scatter on a jittered grid so glyphs read as a composed board, not a pile
       const cols = 6;
       const rows = Math.ceil(count / cols);
-      const cw = 6.4 / cols;
+      const cw = 6.0 / cols;
       const ch = 3.4 / rows;
-      const px = -3.2 + (i % cols + 0.5) * cw + (Math.random() - 0.5) * cw * 0.5;
-      const py = -1.7 + (Math.floor(i / cols) + 0.5) * ch + (Math.random() - 0.5) * ch * 0.5;
+      const px = -3.0 + (i % cols + 0.5) * cw + (Math.random() - 0.5) * cw * 0.36;
+      const py = -1.7 + (Math.floor(i / cols) + 0.5) * ch + (Math.random() - 0.5) * ch * 0.36;
 
       mesh.position.set(px, py, -1.4 + Math.random() * 2.6);
       mesh.rotation.z = (Math.random() - 0.5) * 0.35;
