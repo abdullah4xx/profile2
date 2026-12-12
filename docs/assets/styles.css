@@ -1445,8 +1445,9 @@ main, .site-head, .foot { position: relative; z-index: 1; }
   font-size: 21px;
   line-height: 1.1;
   letter-spacing: 0.01em;
-  color: #c9c8c0;
+  color: #e2e0d6;
   margin-top: 12px;
+  text-shadow: 0 0 10px rgba(5, 5, 6, 0.9);
 }
 .hero__portrait figcaption span { color: var(--yellow); }
 
@@ -1458,4 +1459,37 @@ main, .site-head, .foot { position: relative; z-index: 1; }
     transform: rotate(-1.5deg);
   }
   .hero__portrait figcaption { font-size: 19px; }
+}
+
+/* portrait as an exhibit, not a photo card */
+.hero__portrait__tag {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+  font-family: var(--f-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b9b8b0;
+}
+.hero__portrait__tag span {
+  background: var(--blue);
+  color: #08080a;
+  font-weight: 700;
+  padding: 2px 7px 1px;
+}
+@media (max-width: 860px) {
+  .hero__portrait {
+    width: min(66%, 246px);
+    margin: 18px 0 24px;
+    transform: rotate(-2.4deg);
+  }
+  .hero__portrait__frame::before { transform: translate(11px, 11px); }
+  .hero__portrait figcaption {
+    margin-top: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(245, 243, 236, 0.14);
+  }
 }
