@@ -80,16 +80,6 @@ body {
   overflow-x: hidden;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.055;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: screen;
-}
 
 h1, h2, h3, p, figure, dl, dd, dt, ol, ul { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
@@ -1194,4 +1184,225 @@ main, .site-head, .foot { position: relative; z-index: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   .cf-group { animation: none; }
+}
+
+/* ============================================================
+   DIRECTION 02 — primary-colour poster
+   Solid yellow / red / blue blocks, filled highlights, heavier type.
+   ============================================================ */
+
+/* --- eyebrows become solid stamps --- */
+.eyebrow {
+  width: fit-content;
+  background: var(--tone);
+  color: #08080a;
+  padding: 6px 12px 6px 10px;
+  gap: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.eyebrow::before {
+  background: #08080a;
+  width: 13px;
+  height: 1.5px;
+  transform: none;
+  opacity: 0.55;
+}
+.eyebrow__n {
+  color: #08080a;
+  opacity: 0.55;
+  padding-right: 9px;
+  border-right: 1px solid rgba(8, 8, 10, 0.35);
+  letter-spacing: 0.04em;
+}
+
+/* --- highlighted words become filled blocks --- */
+.hl,
+.hl--b,
+.hl--r,
+.hl--o {
+  padding: 0 0.12em;
+  margin: 0 -0.02em;
+  color: #08080a;
+  background: var(--yellow);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.hl--b { background: var(--blue); }
+.hl--r { background: var(--red); }
+.hl--o { background: var(--orange); }
+
+/* --- statement: full yellow slab --- */
+.statement {
+  --ink: #08080a;
+  --muted: rgba(8, 8, 10, 0.74);
+  --dim: rgba(8, 8, 10, 0.5);
+  --line: rgba(8, 8, 10, 0.24);
+  --line-soft: rgba(8, 8, 10, 0.18);
+  background: var(--yellow);
+  color: var(--ink);
+}
+.statement__title { font-weight: 700; }
+.statement__title .muted { color: var(--red); }
+.statement__note::before { color: var(--red); }
+.statement__rule { height: 3px; background: #08080a; opacity: 0.9; }
+.statement .eyebrow {
+  background: #08080a;
+  color: #ffd60a;
+}
+.statement .eyebrow::before { background: var(--yellow); opacity: 1; }
+.statement .eyebrow__n { color: var(--yellow); opacity: 1; border-right-color: rgba(255, 214, 10, 0.4); }
+
+/* --- marquee: red band --- */
+.stack__marquee {
+  background: var(--red);
+  border-block: 0;
+  padding-block: 18px;
+}
+.stack__marquee .marquee__track { color: #08080a; font-weight: 700; }
+.stack__marquee .marquee__track span:nth-child(even),
+.stack__marquee .marquee__track span:nth-child(4n+1) { color: rgba(8, 8, 10, 0.52); }
+
+/* --- work: solid index stamps, coloured edge --- */
+.project__index {
+  background: var(--tone, var(--muted));
+  color: #08080a;
+  padding: 2px 7px 1px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.project__link { position: relative; }
+.project__link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--tone, var(--muted));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s var(--ease);
+}
+.project__link:hover::before { transform: scaleY(1); }
+.project__link:hover .project__name { color: var(--tone, #fff); }
+
+/* --- stack layers: colour spine + stamp --- */
+.layer { border-top: 3px solid var(--tone, var(--line)); }
+.layer:hover { background: color-mix(in srgb, var(--tone) 8%, var(--bg)); }
+.layer__id {
+  background: var(--tone, var(--muted));
+  color: #08080a;
+  padding: 2px 6px 1px;
+  font-weight: 700;
+  border: 0;
+}
+
+/* --- steps: coloured numerals --- */
+.step__num { font-weight: 700; letter-spacing: 0.18em; }
+
+/* --- agents: stronger colour --- */
+.node circle { stroke-width: 1.6; }
+.node--core circle { stroke-width: 2; fill: color-mix(in srgb, var(--tone) 12%, transparent); }
+
+/* --- contact: full blue slab --- */
+.foot {
+  --ink: #08080a;
+  --muted: rgba(8, 8, 10, 0.72);
+  --dim: rgba(8, 8, 10, 0.55);
+  --line: rgba(8, 8, 10, 0.26);
+  --line-soft: rgba(8, 8, 10, 0.2);
+  background: var(--blue);
+  border-top: 0;
+  color: var(--ink);
+}
+.foot__call { font-weight: 700; }
+.foot__word { color: #08080a; }
+.foot__word .dot-mark { color: var(--red); }
+.foot__links a:hover { color: #08080a; padding-left: 8px; }
+.foot .eyebrow { background: #08080a; color: var(--blue); }
+.foot .eyebrow::before { background: var(--blue); opacity: 1; }
+.foot .eyebrow__n { color: var(--blue); opacity: 1; border-right-color: rgba(77, 171, 247, 0.4); }
+
+/* --- notation: bigger, brighter --- */
+.cf {
+  font-size: calc(var(--s, 32px) * 1.22);
+  opacity: calc(var(--o, 0.16) * 1.55);
+}
+
+/* --- type weight --- */
+.hero__title,
+.statement__title,
+.stack__title,
+.about__title { font-weight: 700; }
+
+/* keep body copy legible over the notation */
+.hero__lede,
+.statement__note p,
+.step p,
+.project__desc,
+.layer dd,
+.agents__lede,
+.agents__notes p,
+.about__copy p {
+  text-shadow: 0 0 8px rgba(5, 5, 6, 0.88);
+}
+
+/* ---------- lighter paint on touch / tablet ---------- */
+@media (pointer: coarse), (max-width: 1100px) {
+  .cf-group { animation: none; }
+  .cf { opacity: calc(var(--o, 0.16) * 1.2); }
+  .hero__vignette { display: none; }
+  .project__link,
+  .layer,
+  .foot__links a,
+  .project__name { transition-duration: 0.2s; }
+}
+
+/* ---------- hero chalk drawing ---------- */
+.hero__chalk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero__chalk svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero__chalk .ch-group {
+  animation: ch-fade 1.1s ease both, ch-float 13s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero__chalk .ch-a { animation-delay: 0.15s, 0s; animation-duration: 1.1s, 15s; }
+.hero__chalk .ch-b { animation-delay: 0.45s, -3s; animation-duration: 1.2s, 12s; }
+.hero__chalk .ch-c { animation-delay: 0.7s, -6s; animation-duration: 1.2s, 17s; }
+.hero__chalk .ch-d { animation-delay: 0.95s, -9s; animation-duration: 1.2s, 14s; }
+@keyframes ch-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ch-float {
+  from { transform: translateY(-7px); }
+  to { transform: translateY(7px); }
+}
+@media (max-width: 860px) {
+  .hero__chalk .ch-d { display: none; }
+  .hero__chalk .ch-group { animation: ch-fade 0.9s ease both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__chalk .ch-group { animation: none; will-change: auto; }
+}
+
+.foot__links a { color: rgba(8, 8, 10, 0.82); }
+.foot__links a:hover { color: #08080a; }
+
+/* portrait chalk composition for phones */
+.hero__chalk--tall { display: none; }
+@media (max-width: 860px) {
+  .hero__chalk--wide { display: none; }
+  .hero__chalk--tall { display: block; }
+  .hero__chalk--tall .ch-group { animation: ch-fade 0.9s ease both; }
 }

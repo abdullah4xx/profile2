@@ -2,7 +2,14 @@ import * as THREE from '../vendor/three.module.min.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = window.matchMedia('(max-width: 860px)').matches;
-const lowPower = isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData);
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const saveData = !!(navigator.connection && navigator.connection.saveData);
+const memory = navigator.deviceMemory || 8;
+const no3D = saveData || memory <= 2;
+// tablets sit between phone and desktop: touch, a wide viewport, a high pixel ratio.
+// treat them as low power so the canvas stays cheap.
+const lowPower = isMobile || coarse || saveData || memory <= 4 ||
+  (navigator.hardwareConcurrency || 8) <= 4 || window.innerWidth < 1180;
 const canvas = document.getElementById('board');
 
 /* ============================================================
@@ -11,7 +18,7 @@ const canvas = document.getElementById('board');
 
 function makeBoardTexture() {
   const c = document.createElement('canvas');
-  c.width = lowPower ? 1024 : 1536; c.height = lowPower ? 576 : 864;
+  c.width = lowPower ? 896 : 1536; c.height = lowPower ? 504 : 864;
   const k = c.width / 2048; // keep chalk marks at a constant physical size
   const x = c.getContext('2d');
   x.fillStyle = '#121410';
@@ -138,7 +145,7 @@ class Board {
     this.renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: !lowPower, alpha: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.15 : 1.75);
+    this.dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.75);
     this.renderer.setPixelRatio(this.dpr);
 
     this.clock = new THREE.Clock();
@@ -198,7 +205,7 @@ class Board {
     const white = '#f3f0e5';
     // mostly white chalk, with the yellow / blue / red marks from the board
     const accents = [white, '#ffd60a', white, '#4dabf7', white, '#ff453a', white, '#ffd60a', '#4dabf7', white];
-    const count = lowPower ? 18 : 24;
+    const count = lowPower ? 12 : 24;
     const narrow = window.innerWidth / window.innerHeight < 0.85;
 
     for (let i = 0; i < count; i++) {
@@ -207,7 +214,7 @@ class Board {
       const tinted = accents[i % accents.length] !== white;
       const mat = new THREE.MeshBasicMaterial({
         map: tex, transparent: true, depthWrite: false,
-        opacity: (tinted ? 0.34 : 0.22) + Math.random() * 0.3
+        opacity: (tinted ? 0.24 : 0.15) + Math.random() * 0.22
       });
       const w = narrow ? 0.44 + Math.random() * 0.3 : 0.62 + Math.random() * 0.58;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
@@ -241,7 +248,7 @@ class Board {
     scene.add(this.glyphs);
 
     // chalk dust
-    const dustCount = lowPower ? 130 : 340;
+    const dustCount = lowPower ? 70 : 340;
     const pos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 9;
@@ -294,7 +301,7 @@ class Board {
   loop() {
     if (!this.visible || document.hidden) return;
     const now = performance.now();
-    const minGap = lowPower ? 1000 / 32 : 1000 / 60;
+    const minGap = lowPower ? 1000 / 30 : 1000 / 60;
     if (now - (this.lastFrame || 0) < minGap) return;
     this.lastFrame = now;
     const t = this.clock.getElapsedTime();
@@ -325,7 +332,7 @@ class Board {
         g.rotation.z += d.spin * 0.006;
         g.material.opacity = THREE.MathUtils.lerp(
           g.material.opacity,
-          (0.16 + Math.sin(t * 0.4 + d.phase) * 0.07) + p * 0.14,
+          (0.11 + Math.sin(t * 0.4 + d.phase) * 0.05) + p * 0.12,
           0.02
         );
       });
@@ -429,6 +436,7 @@ initChalkField();
 let board = null;
 function bootBoard() {
   if (!canvas || board) return;
+  if (no3D) { canvas.style.display = 'none'; return; }
   try {
     board = new Board(canvas);
   } catch (err) {
@@ -456,7 +464,7 @@ function initScroll() {
   gsap.registerPlugin(ScrollTrigger);
 
   let lenis = null;
-  if (!reduceMotion && window.Lenis) {
+  if (!reduceMotion && window.Lenis && !coarse) {
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -517,6 +525,7 @@ function initScroll() {
   });
 
   let active = 0;
+  let lastMethod = 0;
   if (method && figures.length) {
     ScrollTrigger.create({
       trigger: method,
@@ -525,6 +534,9 @@ function initScroll() {
       scrub: true,
       onUpdate: (self) => {
         const p = self.progress;
+        const now = performance.now();
+        if (lowPower && now - (lastMethod || 0) < 33) return;
+        lastMethod = now;
         if (railFill) railFill.style.width = `${Math.min(100, p * 100)}%`;
 
         const scaled = Math.min(3.999, p * 4);
