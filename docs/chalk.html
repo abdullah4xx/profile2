@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abdullah — chalk study</title>
+<meta name="description" content="A chalkboard study of the first screen: handwritten type, hand-drawn diagrams, and the primary-colour palette." />
+<meta name="theme-color" content="#070708" />
+<link rel="icon" href="assets/favicon.svg" />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/chalk.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="mark" href="./" aria-label="Abdullah, home">abdullah<span class="mark__dot">.</span></a>
+  <nav class="bar__nav" aria-label="Links">
+    <a class="bar__full" href="./"><span data-en="Full site" data-ar="الموقع كامل">Full site</span> <span aria-hidden="true">↗</span></a>
+    <button class="chalk-btn" id="langToggle" type="button" aria-pressed="false">
+      <svg class="chalk-btn__icon" viewBox="0 0 22 16" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.2" y="3.4" width="12" height="8.2" rx="1.8" transform="rotate(-21 11 7.5)" />
+          <path d="M7.4 10.2 l8.6-3.4" />
+        </g>
+      </svg>
+      <span data-en="عربي" data-ar="English">عربي</span>
+    </button>
+    <a class="bar__cta" href="mailto:abdullah684u@gmail.com"><span data-en="Say hello" data-ar="قل مرحبًا">Say hello</span></a>
+  </nav>
+</header>
+
+<main class="stage">
+  <svg class="board" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#f5f3ec" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M100 762 h 120" stroke-opacity="0.3" stroke-width="1.6" />
+      <path d="M160 664 v 98" stroke-opacity="0.3" stroke-width="1.6" />
+      <path d="M160 762 q 22 -8 30 -26" stroke-opacity="0.24" stroke-width="1.4" />
+      <path d="M282 766 q 84 -124 172 -22" stroke-opacity="0.34" stroke-width="2.2" />
+      <path d="M62 700 l 13 13 m 0 -13 l -13 13" stroke-opacity="0.24" stroke-width="1.4" />
+    </g>
+    <g fill="none" stroke="#4dabf7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M500 706 q 36 -46 72 0 t 72 0 t 72 0" stroke-opacity="0.42" stroke-width="2" />
+    </g>
+    <g fill="none" stroke="#ffd60a" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M762 252 q 92 -62 178 -18" stroke-opacity="0.42" stroke-width="2" />
+      <path d="M940 234 l 16 10 l -20 10" stroke-opacity="0.55" stroke-width="2" />
+      <path d="M846 444 q 52 16 104 -6" stroke-opacity="0.34" stroke-width="1.8" />
+    </g>
+    <g fill="none" stroke="#ff453a" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M862 402 l 36 -62 l 30 62 z" stroke-opacity="0.46" stroke-width="2" />
+      <path d="M980 602 L 1080 512" stroke-opacity="0.44" stroke-width="1.9" />
+      <path d="M1080 512 l -24 4 M1080 512 l -4 24" stroke-opacity="0.52" stroke-width="1.9" />
+    </g>
+    <g fill="#f5f3ec" fill-opacity="0.22">
+      <circle cx="330" cy="330" r="1.6" /><circle cx="700" cy="270" r="1.4" />
+      <circle cx="1160" cy="640" r="1.5" /><circle cx="520" cy="700" r="1.3" />
+      <circle cx="900" cy="330" r="1.5" /><circle cx="1310" cy="700" r="1.4" />
+      <circle cx="240" cy="470" r="1.3" /><circle cx="1010" cy="180" r="1.5" />
+    </g>
+  </svg>
+  <svg class="board board--tall" viewBox="0 0 420 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#4dabf7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 838 q 40 -48 80 0 t 80 0 t 80 0" stroke-opacity="0.4" stroke-width="2" />
+    </g>
+    <g fill="none" stroke="#ffd60a" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M296 856 q 44 -20 86 -46" stroke-opacity="0.34" stroke-width="1.8" />
+    </g>
+    <g fill="#f5f3ec" fill-opacity="0.2">
+      <circle cx="330" cy="120" r="1.5" /><circle cx="70" cy="470" r="1.4" />
+      <circle cx="386" cy="640" r="1.3" /><circle cx="150" cy="250" r="1.4" />
+    </g>
+  </svg>
+
+  <div class="content">
+    <p class="tag"><span class="tag__mark" aria-hidden="true">*</span><span data-en="full-stack &amp; agentic AI developer" data-ar="مطوّر فل ستاك وذكاء اصطناعي وكيلي">full-stack &amp; agentic AI developer</span></p>
+    <h1 class="title">
+      <span class="lang lang--en" lang="en">
+        <span class="title__l1">I build <em class="circled">tools</em></span>
+        <span class="title__l2">I actually use.</span>
+      </span>
+      <span class="lang lang--ar" lang="ar" dir="rtl">
+        <span class="title__l1">أبني <em class="circled">أدوات</em></span>
+        <span class="title__l2">أستخدمها فعلاً.</span>
+      </span>
+    </h1>
+    <p class="lede" data-en="I'm Abdullah. I build small, useful tools — Android apps, agent tooling, and the glue between them — then use them until they're right." data-ar="أنا عبدالله. أبني أدوات صغيرة نافعة — تطبيقات أندرويد، وأدوات للوكلاء، والصمغ الذي يربطها — ثم أستخدمها حتى تصير صحيحة.">I'm Abdullah. I build small, useful tools — Android apps, agent tooling, and the glue between them — then use them until they're right.</p>
+    <p class="meta"><span class="meta__dot" aria-hidden="true"></span><span data-en="Kotlin · TypeScript · Python · Linux" data-ar="كوتلن · تايبسكريبت · بايثون · لينكس">Kotlin · TypeScript · Python · Linux</span></p>
+  </div>
+
+  <figure class="portrait">
+    <span class="portrait__label" data-en="fig. 00 — the author" data-ar="شكل 00 — المؤلف">fig. 00 — the author</span>
+    <span class="portrait__frame">
+      <img src="assets/abdullah.png" alt="Abdullah's chalkboard avatar — equations in chalk and a silhouette marked engineer" width="460" height="460" fetchpriority="high" decoding="async" />
+    </span>
+    <figcaption data-en="abdullah — Egypt, usually mid-build." data-ar="عبدالله — مصر، غالبًا في منتصف البناء.">abdullah — Egypt, usually mid-build.</figcaption>
+  </figure>
+
+  <div class="eraser" aria-hidden="true">
+    <span class="eraser__band"></span>
+    <span class="eraser__pad"></span>
+  </div>
+
+  <span class="float float--a" aria-hidden="true">∮</span>
+  <span class="float float--b" aria-hidden="true">λ</span>
+  <span class="float float--c" aria-hidden="true">∑</span>
+  <span class="float float--d" aria-hidden="true">dx/dt</span>
+  <span class="float float--e" aria-hidden="true">θ</span>
+</main>
+<script src="assets/chalk.js" defer></script>
+</body>
+</html>
