@@ -2,6 +2,7 @@ import * as THREE from '../vendor/three.module.min.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = window.matchMedia('(max-width: 860px)').matches;
+const lowPower = isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.connection && navigator.connection.saveData);
 const canvas = document.getElementById('board');
 
 /* ============================================================
@@ -10,14 +11,15 @@ const canvas = document.getElementById('board');
 
 function makeBoardTexture() {
   const c = document.createElement('canvas');
-  c.width = 2048; c.height = 1152;
+  c.width = lowPower ? 1024 : 1536; c.height = lowPower ? 576 : 864;
+  const k = c.width / 2048; // keep chalk marks at a constant physical size
   const x = c.getContext('2d');
   x.fillStyle = '#121410';
   x.fillRect(0, 0, c.width, c.height);
 
   // chalk haze
-  for (let i = 0; i < 60; i++) {
-    const r = 90 + Math.random() * 320;
+  for (let i = 0; i < (lowPower ? 26 : 44); i++) {
+    const r = (90 + Math.random() * 320) * k;
     const g = x.createRadialGradient(Math.random() * c.width, Math.random() * c.height, 0, 0, 0, r);
     g.addColorStop(0, 'rgba(220,220,205,0.014)');
     g.addColorStop(1, 'rgba(220,220,205,0)');
@@ -29,8 +31,8 @@ function makeBoardTexture() {
 
   // eraser arcs
   x.strokeStyle = 'rgba(210,208,190,0.035)';
-  for (let i = 0; i < 14; i++) {
-    x.lineWidth = 18 + Math.random() * 40;
+  for (let i = 0; i < (lowPower ? 7 : 12); i++) {
+    x.lineWidth = (18 + Math.random() * 40) * k;
     x.beginPath();
     const cy = Math.random() * c.height;
     x.moveTo(-100, cy);
@@ -46,8 +48,8 @@ function makeBoardTexture() {
     'if (err) throw err', 'git push origin main', 'await agent.run(task)'
   ];
   x.textBaseline = 'middle';
-  for (let i = 0; i < 26; i++) {
-    const s = 26 + Math.random() * 44;
+  for (let i = 0; i < (lowPower ? 14 : 24); i++) {
+    const s = (26 + Math.random() * 44) * k;
     x.font = `${Math.random() > 0.45 ? 'italic ' : ''}${s}px Georgia, "Times New Roman", serif`;
     x.fillStyle = `rgba(238,235,220,${0.03 + Math.random() * 0.05})`;
     x.save();
@@ -64,7 +66,7 @@ function makeBoardTexture() {
 }
 
 function makeGlyphTexture(label, accent) {
-  const S = 512;
+  const S = 384;
   const c = document.createElement('canvas');
   c.width = S; c.height = S;
   const x = c.getContext('2d');
@@ -93,7 +95,7 @@ function makeGlyphTexture(label, accent) {
 
   // chalk tooth: punch tiny holes so the stroke reads dusty
   x.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 900; i++) {
+  for (let i = 0; i < (lowPower ? 260 : 520); i++) {
     x.globalAlpha = 0.05 + Math.random() * 0.35;
     x.beginPath();
     x.arc(Math.random() * S, Math.random() * S, Math.random() * 1.6, 0, Math.PI * 2);
@@ -133,10 +135,10 @@ class Board {
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
     this.camera.position.set(0.45, 0.2, 5.5);
 
-    this.renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true });
+    this.renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: !lowPower, alpha: true, powerPreference: 'high-performance' });
     this.renderer.setClearColor(0x000000, 0);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.6 : 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1.15 : 1.75);
     this.renderer.setPixelRatio(this.dpr);
 
     this.clock = new THREE.Clock();
@@ -163,13 +165,15 @@ class Board {
     rim.position.set(3.6, 1.2, -2.4);
     scene.add(rim);
 
-    const rim2 = new THREE.DirectionalLight(0xffd7b0, 0.55);
-    rim2.position.set(-4.2, 0.4, -1.2);
-    scene.add(rim2);
+    if (!lowPower) {
+      const rim2 = new THREE.DirectionalLight(0xffd7b0, 0.55);
+      rim2.position.set(-4.2, 0.4, -1.2);
+      scene.add(rim2);
 
-    const fill = new THREE.PointLight(0xefc94c, 0.3, 14, 2);
-    fill.position.set(2.4, -0.4, 2.2);
-    scene.add(fill);
+      const fill = new THREE.PointLight(0xefc94c, 0.3, 14, 2);
+      fill.position.set(2.4, -0.4, 2.2);
+      scene.add(fill);
+    }
 
     // board surface
     const boardTex = makeBoardTexture();
@@ -195,7 +199,8 @@ class Board {
       '</>', 'await', 'O(n log n)', 'REST → MCP', 'let x =', 'null'
     ];
     const accents = ['#f4f0e3', '#f4f0e3', '#f4f0e3', '#cbd6ff', '#ffe39a', '#f4f0e3', '#cbd6ff'];
-    const count = isMobile ? 18 : 30;
+    const count = lowPower ? 18 : 24;
+    const narrow = window.innerWidth / window.innerHeight < 0.85;
 
     for (let i = 0; i < count; i++) {
       const label = labels[i % labels.length];
@@ -204,20 +209,24 @@ class Board {
         map: tex, transparent: true, depthWrite: false,
         opacity: 0.24 + Math.random() * 0.34
       });
-      const w = 0.62 + Math.random() * 0.58;
+      const w = narrow ? 0.44 + Math.random() * 0.3 : 0.62 + Math.random() * 0.58;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
 
-      // scatter on a jittered grid so glyphs read as a composed board, not a pile
-      const cols = 6;
+      // scatter on a jittered grid so glyphs read as a composed board, not a pile.
+      // phones see a narrow slice, so the grid narrows and repeats down the screen.
+      const cols = narrow ? 3 : 6;
+      const areaW = narrow ? 2.75 : 6.0;
+      const areaH = narrow ? 5.2 : 3.4;
       const rows = Math.ceil(count / cols);
-      const cw = 6.0 / cols;
-      const ch = 3.4 / rows;
-      const px = -3.0 + (i % cols + 0.5) * cw + (Math.random() - 0.5) * cw * 0.36;
-      const py = -1.7 + (Math.floor(i / cols) + 0.5) * ch + (Math.random() - 0.5) * ch * 0.36;
+      const cw = areaW / cols;
+      const ch = areaH / rows;
+      const px = -areaW / 2 + (i % cols + 0.5) * cw + (Math.random() - 0.5) * cw * 0.3;
+      const py = -areaH / 2 + (Math.floor(i / cols) + 0.5) * ch + (Math.random() - 0.5) * ch * 0.3;
 
       mesh.position.set(px, py, -1.4 + Math.random() * 2.6);
       mesh.rotation.z = (Math.random() - 0.5) * 0.35;
-      if (px < 0.35) mat.opacity *= 0.42;
+      if (!narrow && px < 0.35) mat.opacity *= 0.42;
+      if (narrow) mat.opacity = Math.min(0.72, mat.opacity * 1.25);
       mesh.userData = {
         baseY: mesh.position.y,
         baseX: mesh.position.x,
@@ -232,7 +241,7 @@ class Board {
     scene.add(this.glyphs);
 
     // chalk dust
-    const dustCount = isMobile ? 220 : 460;
+    const dustCount = lowPower ? 130 : 340;
     const pos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 9;
@@ -252,7 +261,7 @@ class Board {
 
   buildFigure() {
     const group = new THREE.Group();
-    const bump = makeNoiseBump();
+    const bump = lowPower ? null : makeNoiseBump();
 
     const profile = [
       [0.0, 0.0], [0.5, 0.01], [0.62, 0.09], [0.68, 0.26], [0.69, 0.55],
@@ -260,17 +269,21 @@ class Board {
       [0.64, 1.55], [0.46, 1.62], [0.26, 1.66], [0.0, 1.67]
     ].map(([x, y]) => new THREE.Vector2(x, y));
 
-    const bodyMat = new THREE.MeshStandardMaterial({
-      color: 0x0a0b09, roughness: 0.94, metalness: 0.02,
-      bumpMap: bump, bumpScale: 0.012
-    });
+    const bodyMat = lowPower
+      ? new THREE.MeshLambertMaterial({ color: 0x0a0b09 })
+      : new THREE.MeshStandardMaterial({
+          color: 0x0a0b09, roughness: 0.94, metalness: 0.02,
+          bumpMap: bump || undefined, bumpScale: 0.012
+        });
     const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), bodyMat);
     group.add(body);
 
-    const headMat = new THREE.MeshStandardMaterial({
-      color: 0xe4ddcb, roughness: 0.9, metalness: 0.0,
-      bumpMap: bump, bumpScale: 0.02
-    });
+    const headMat = lowPower
+      ? new THREE.MeshLambertMaterial({ color: 0xe4ddcb })
+      : new THREE.MeshStandardMaterial({
+          color: 0xe4ddcb, roughness: 0.9, metalness: 0.0,
+          bumpMap: bump || undefined, bumpScale: 0.02
+        });
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 42, 34), headMat);
     head.scale.set(1.0, 1.16, 0.98);
     head.position.set(0.02, 1.83, 0.01);
@@ -300,6 +313,11 @@ class Board {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.fov = w / h < 0.9 ? 52 : 42;
+    // narrow screens need to stand further back to see the same board
+    this.baseZ = 5.5;
+    // the silhouette only reads on wide screens; on phones it crowds the type
+    if (this.figure) this.figure.visible = w / h >= 0.85;
+    if (this.glyphs) this.glyphs.scale.setScalar(1);
     this.camera.updateProjectionMatrix();
   }
 
@@ -308,7 +326,11 @@ class Board {
   }
 
   loop() {
-    if (!this.visible) return;
+    if (!this.visible || document.hidden) return;
+    const now = performance.now();
+    const minGap = lowPower ? 1000 / 32 : 1000 / 60;
+    if (now - (this.lastFrame || 0) < minGap) return;
+    this.lastFrame = now;
     const t = this.clock.getElapsedTime();
     const p = this.scrollProgress;
 
@@ -317,7 +339,7 @@ class Board {
     this.pointer.y += (this.pointer.ty - this.pointer.y) * 0.05;
 
     // camera dolly driven by scroll
-    const z = 5.5 + p * 1.9;
+    const z = (this.baseZ || 5.5) + p * 1.9;
     const camX = 0.45 - p * 0.2 + this.pointer.x * 0.14;
     const camY = 0.2 + p * 0.08 - this.pointer.y * 0.08;
     this.camera.position.x += (camX - this.camera.position.x) * 0.08;
@@ -356,13 +378,20 @@ class Board {
 }
 
 let board = null;
-if (canvas) {
+function bootBoard() {
+  if (!canvas || board) return;
   try {
     board = new Board(canvas);
   } catch (err) {
     console.warn('3D board unavailable', err);
     canvas.style.display = 'none';
   }
+}
+// let the type paint first; the scene can arrive a beat later
+if (canvas) {
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 240));
+  if (document.readyState === 'complete') idle(bootBoard, { timeout: 900 });
+  else window.addEventListener('load', () => idle(bootBoard, { timeout: 900 }), { once: true });
 }
 
 /* ============================================================
