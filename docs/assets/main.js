@@ -202,7 +202,7 @@ class Board {
       const tex = makeGlyphTexture(label, accents[i % accents.length]);
       const mat = new THREE.MeshBasicMaterial({
         map: tex, transparent: true, depthWrite: false,
-        opacity: 0.2 + Math.random() * 0.34
+        opacity: 0.24 + Math.random() * 0.34
       });
       const w = 0.7 + Math.random() * 0.75;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
@@ -214,7 +214,7 @@ class Board {
 
       mesh.position.set(px, (Math.random() - 0.5) * 3.4, -1.4 + Math.random() * 2.6);
       mesh.rotation.z = (Math.random() - 0.5) * 0.35;
-      if (px < -0.6) mat.opacity *= 0.55;
+      if (px < 0.35) mat.opacity *= 0.42;
       mesh.userData = {
         baseY: mesh.position.y,
         baseX: mesh.position.x,
@@ -265,21 +265,14 @@ class Board {
     group.add(body);
 
     const headMat = new THREE.MeshStandardMaterial({
-      color: 0xf1ecdd, roughness: 0.86, metalness: 0.0,
+      color: 0xe4ddcb, roughness: 0.9, metalness: 0.0,
       bumpMap: bump, bumpScale: 0.02
     });
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.52, 48, 40), headMat);
-    head.scale.set(1.0, 1.19, 0.96);
-    head.position.set(0.02, 1.91, 0.02);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 42, 34), headMat);
+    head.scale.set(1.0, 1.16, 0.98);
+    head.position.set(0.02, 1.83, 0.01);
     group.add(head);
 
-    // faint chalk line on the board behind the head, like a drawn halo
-    const halo = new THREE.Mesh(
-      new THREE.RingGeometry(0.62, 0.64, 48),
-      new THREE.MeshBasicMaterial({ color: 0xf4f0e3, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
-    );
-    halo.position.set(0.02, 1.91, -0.5);
-    group.add(halo);
 
     return group;
   }
