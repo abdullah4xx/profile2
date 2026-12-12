@@ -390,13 +390,17 @@ html[lang="ar"] .mark { font-family: 'Caveat', cursive; }
 
 html[lang="ar"] .title {
   font-size: clamp(44px, 7.6vw, 112px);
-  line-height: 1;
+  line-height: 1.2;
   letter-spacing: 0;
-  margin-bottom: clamp(30px, 4.4vh, 48px);
+  margin-bottom: clamp(26px, 4vh, 44px);
 }
-html[lang="ar"] .title__l1,
-html[lang="ar"] .title__l2 { line-height: 1.14; }
-html[lang="ar"] .title__l2 { padding-bottom: 0.16em; background-position: right bottom; }
+html[lang="ar"] .title__l1 { line-height: 1.42; }
+html[lang="ar"] .title__l2 {
+  line-height: 1.24;
+  margin-top: 0.3em;
+  padding-bottom: 0.02em;
+  background-position: right bottom;
+}
 html[lang="ar"] .circled {
   padding: 0.02em 0.16em;
   margin: 0 -0.04em;
@@ -404,10 +408,19 @@ html[lang="ar"] .circled {
   background-position: center 50%;
 }
 
-html[lang="ar"] .tag {
-  font-size: clamp(21px, 1.9vw, 27px);
-  line-height: 1.5;
+/* Aref Ruqaa is a display face: it only takes the headline, the rest is set
+   in a quiet Arabic sans so the small copy stays legible. */
+html[lang="ar"] .tag,
+html[lang="ar"] .portrait__label,
+html[lang="ar"] .portrait figcaption,
+html[lang="ar"] .chalk-btn {
+  font-family: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+  font-weight: 600;
   letter-spacing: 0;
+}
+html[lang="ar"] .tag {
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.4;
 }
 html[lang="ar"] .lede {
   font-size: clamp(16px, 1.15vw, 18.5px);
@@ -420,14 +433,14 @@ html[lang="ar"] .meta {
   text-transform: none;
 }
 html[lang="ar"] .portrait__label {
-  font-size: clamp(19px, 1.6vw, 24px);
+  font-size: clamp(14px, 1.1vw, 16px);
   line-height: 1.5;
 }
 html[lang="ar"] .portrait figcaption {
-  font-size: clamp(19px, 1.5vw, 24px);
-  line-height: 1.55;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.7;
 }
-html[lang="ar"] .chalk-btn { font-size: 20px; padding: 4px 13px 5px; }
+html[lang="ar"] .chalk-btn { font-size: 13px; padding: 7px 13px 8px; }
 html[lang="ar"] .bar__nav { letter-spacing: 0; }
 
 /* mirrored marks: the loose symbols keep to the empty side of the board */
