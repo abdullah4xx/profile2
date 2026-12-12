@@ -507,6 +507,13 @@ function initScroll() {
           inner.style.transform = `translateY(${fade * -40}px)`;
         }
         if (foot) foot.style.opacity = String(1 - Math.min(1, self.progress * 1.25));
+        const portrait = hero.querySelector('.hero__portrait');
+        if (portrait) {
+          portrait.style.opacity = String(1 - fade);
+          if (window.innerWidth > 860) {
+            portrait.style.transform = `translateY(${fade * -26}px) rotate(-2deg)`;
+          }
+        }
       }
     });
   }

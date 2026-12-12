@@ -1406,3 +1406,56 @@ main, .site-head, .foot { position: relative; z-index: 1; }
   .hero__chalk--tall { display: block; }
   .hero__chalk--tall .ch-group { animation: ch-fade 0.9s ease both; }
 }
+
+/* ---------- portrait in the hero ---------- */
+.hero__portrait {
+  position: absolute;
+  left: calc(100% + clamp(16px, 3vw, 52px));
+  top: clamp(36px, 8vh, 108px);
+  width: clamp(170px, 17vw, 300px);
+  margin: 0;
+  transform: rotate(-2deg);
+  z-index: 3;
+}
+.hero__portrait__frame {
+  position: relative;
+  display: block;
+}
+.hero__portrait__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  transform: translate(13px, 13px);
+}
+.hero__portrait img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid rgba(245, 243, 236, 0.3);
+  background: #000;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5);
+}
+.hero__portrait figcaption {
+  font-family: var(--f-hand);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #c9c8c0;
+  margin-top: 12px;
+}
+.hero__portrait figcaption span { color: var(--yellow); }
+
+@media (max-width: 860px) {
+  .hero__portrait {
+    position: static;
+    width: min(54%, 208px);
+    margin: 14px 0 22px;
+    transform: rotate(-1.5deg);
+  }
+  .hero__portrait figcaption { font-size: 19px; }
+}
