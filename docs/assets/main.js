@@ -207,12 +207,15 @@ class Board {
       const w = 0.7 + Math.random() * 0.75;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
 
-      const side = i % 3;
-      let px = (Math.random() - 0.5) * 6.4;
-      if (side === 1) px = Math.abs(px) * 0.85 + 0.5;
-      if (side === 2) px = -Math.abs(px) * 0.9 - 1.4;
+      // scatter on a jittered grid so glyphs read as a composed board, not a pile
+      const cols = 6;
+      const rows = Math.ceil(count / cols);
+      const cw = 6.4 / cols;
+      const ch = 3.4 / rows;
+      const px = -3.2 + (i % cols + 0.5) * cw + (Math.random() - 0.5) * cw * 0.5;
+      const py = -1.7 + (Math.floor(i / cols) + 0.5) * ch + (Math.random() - 0.5) * ch * 0.5;
 
-      mesh.position.set(px, (Math.random() - 0.5) * 3.4, -1.4 + Math.random() * 2.6);
+      mesh.position.set(px, py, -1.4 + Math.random() * 2.6);
       mesh.rotation.z = (Math.random() - 0.5) * 0.35;
       if (px < 0.35) mat.opacity *= 0.42;
       mesh.userData = {
