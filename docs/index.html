@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Abdullah — Full-Stack &amp; Agentic AI Developer</title>
 <meta name="description" content="Abdullah is an 18-year-old full-stack and agentic AI developer in Egypt. Android apps, agent tooling, and the glue between them." />
-<meta name="theme-color" content="#0c0d0b" />
+<meta name="theme-color" content="#050506" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Abdullah — Full-Stack &amp; Agentic AI Developer" />
+<meta property="og:description" content="Abdullah is an 18-year-old full-stack and agentic AI developer in Egypt. Android apps, agent tooling, and the glue between them." />
+<meta property="og:image" content="assets/abdullah.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/fonts.css" />
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
+
+<div class="chalk-field" id="chalk-field" aria-hidden="true"></div>
 
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
@@ -28,7 +35,7 @@
 </svg>
 
 <header class="site-head" id="site-head">
-  <a class="site-head__mark" href="#top" aria-label="Abdullah, back to top">abdullah</a>
+  <a class="site-head__mark" href="#top" aria-label="Abdullah, back to top">abdullah<span class="dot-mark">.</span></a>
   <nav class="site-head__nav" aria-label="Sections">
     <a href="#method">Method</a>
     <a href="#work">Work</a>
@@ -66,7 +73,7 @@
   <!-- STATEMENT -->
   <section class="statement" aria-labelledby="statement-title">
     <div class="statement__inner">
-      <p class="eyebrow">01 — Method</p>
+      <p class="eyebrow"><span class="eyebrow__n">01</span>Method</p>
       <h2 class="statement__title" id="statement-title">
         <span>Ship it.</span>
         <span>Use it.</span>
@@ -84,8 +91,8 @@
   <section class="method" id="method" aria-labelledby="method-title">
     <div class="method__sticky">
       <div class="method__top">
-        <p class="eyebrow">02 — From chalk to code</p>
-        <h2 class="method__title" id="method-title">The drawing has to become a system.</h2>
+        <p class="eyebrow eyebrow--b"><span class="eyebrow__n">02</span>From chalk to code</p>
+        <h2 class="method__title" id="method-title">The drawing has to become a <em class="hl">system</em>.</h2>
       </div>
 
       <div class="method__body">
@@ -220,8 +227,8 @@
   <!-- WORK -->
   <section class="work" id="work" aria-labelledby="work-title">
     <div class="work__head">
-      <p class="eyebrow">03 — Selected work</p>
-      <h2 class="work__title" id="work-title">Things I built because I needed them.</h2>
+      <p class="eyebrow eyebrow--r"><span class="eyebrow__n">03</span>Selected work</p>
+      <h2 class="work__title" id="work-title">Things I built because I <em class="hl hl--b">needed</em> them.</h2>
       <p class="work__note">Small on purpose. Each one fixes a specific daily friction, and each one is public.</p>
     </div>
 
@@ -299,8 +306,8 @@
   <!-- STACK -->
   <section class="stack" id="stack" aria-labelledby="stack-title">
     <div class="stack__head">
-      <p class="eyebrow">04 — Toolbox</p>
-      <h2 class="stack__title" id="stack-title">The tools I actually reach for.</h2>
+      <p class="eyebrow"><span class="eyebrow__n">04</span>Toolbox</p>
+      <h2 class="stack__title" id="stack-title">The tools I actually <em class="hl">reach for</em>.</h2>
     </div>
 
     <div class="stack__marquee" aria-hidden="true">
@@ -337,8 +344,8 @@
   <!-- AGENTS -->
   <section class="agents" id="agents" aria-labelledby="agents-title">
     <div class="agents__head">
-      <p class="eyebrow">05 — Agentic systems</p>
-      <h2 class="agents__title" id="agents-title">An agent is a system, not a prompt.</h2>
+      <p class="eyebrow eyebrow--b"><span class="eyebrow__n">05</span>Agentic systems</p>
+      <h2 class="agents__title" id="agents-title">An agent is a <em class="hl hl--r">system</em>, not a prompt.</h2>
       <p class="agents__lede">I build with agents by building the loop around them. Tap a node to see what has to exist before the model is allowed to act.</p>
     </div>
 
@@ -378,10 +385,18 @@
 
   <!-- ABOUT -->
   <section class="about" id="about" aria-labelledby="about-title">
-    <p class="eyebrow">06 — Off the board</p>
+    <p class="eyebrow eyebrow--r"><span class="eyebrow__n">06</span>Off the board</p>
     <div class="about__grid">
       <div class="about__lead">
-        <h2 class="about__title" id="about-title">Eighteen, Egyptian, and mostly found at a terminal.</h2>
+        <h2 class="about__title" id="about-title">Eighteen, Egyptian, and mostly found at a <em class="hl hl--b">terminal</em>.</h2>
+        <figure class="about__portrait">
+          <img src="assets/abdullah.png" width="460" height="460" alt="Abdullah's profile picture: a chalkboard of equations with a figure drawn in chalk" loading="lazy" decoding="async" />
+          <figcaption><b>abdullah</b> — Egypt, usually mid-build.</figcaption>
+        </figure>
+      </div>
+      <div class="about__copy">
+        <p>I learned by shipping things people could actually install — a widget, a task list, a mod, a tool that lets an agent use a desktop. The pattern never changed: build the smallest version, live with it, then fix what annoys me.</p>
+        <p>I work with agents the same way I work with compilers: they're leverage, not magic. The thinking — what to build, what to refuse, what "done" means — stays mine.</p>
         <figure class="about__diagram" aria-label="A loop: idea, code, bug, fix, ship, repeat">
           <svg viewBox="0 0 420 300" role="img">
             <g class="chalk">
@@ -403,10 +418,6 @@
           </svg>
         </figure>
       </div>
-      <div class="about__copy">
-        <p>I learned by shipping things people could actually install — a widget, a task list, a mod, a tool that lets an agent use a desktop. The pattern never changed: build the smallest version, live with it, then fix what annoys me.</p>
-        <p>I work with agents the same way I work with compilers: they're leverage, not magic. The thinking — what to build, what to refuse, what "done" means — stays mine.</p>
-      </div>
     </div>
   </section>
 </main>
@@ -414,8 +425,8 @@
 <footer class="foot" id="contact">
   <div class="foot__top">
     <div>
-      <p class="eyebrow">07 — Say hello</p>
-      <p class="foot__call">Building something small and stubborn?<br />Tell me about it.</p>
+      <p class="eyebrow"><span class="eyebrow__n">07</span>Say hello</p>
+      <p class="foot__call">Building something small and <em class="hl">stubborn</em>?<br />Tell me about it.</p>
     </div>
     <ul class="foot__links">
       <li><a href="mailto:abdullah684u@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
@@ -424,7 +435,7 @@
       <li><a href="https://reddit.com/user/abdullah4xx" target="_blank" rel="noopener">Reddit <span aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
-  <div class="foot__word" aria-hidden="true">Abdullah</div>
+  <div class="foot__word" aria-hidden="true">abdullah<span class="dot-mark">.</span></div>
   <div class="foot__base">
     <span>© 2026 Abdullah</span>
   </div>

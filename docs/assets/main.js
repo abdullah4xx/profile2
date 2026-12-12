@@ -184,11 +184,8 @@ class Board {
     this.board.position.set(0, 0.4, -3.4);
     scene.add(this.board);
 
-    // figure
-    this.figure = this.buildFigure();
-    this.figure.position.set(1.45, -1.78, 0.35);
-    this.figure.rotation.y = -0.18;
-    scene.add(this.figure);
+    // no mannequin: the notation and the type carry the board
+    this.figure = null;
 
     // floating chalk glyphs
     this.glyphs = new THREE.Group();
@@ -198,16 +195,19 @@ class Board {
       '{ }', '=>', 'async', '0x1F', 'git push', 'SELECT *', '// TODO', 'npm run build',
       '</>', 'await', 'O(n log n)', 'REST → MCP', 'let x =', 'null'
     ];
-    const accents = ['#f4f0e3', '#f4f0e3', '#f4f0e3', '#cbd6ff', '#ffe39a', '#f4f0e3', '#cbd6ff'];
+    const white = '#f3f0e5';
+    // mostly white chalk, with the yellow / blue / red marks from the board
+    const accents = [white, '#ffd60a', white, '#4dabf7', white, '#ff453a', white, '#ffd60a', '#4dabf7', white];
     const count = lowPower ? 18 : 24;
     const narrow = window.innerWidth / window.innerHeight < 0.85;
 
     for (let i = 0; i < count; i++) {
       const label = labels[i % labels.length];
       const tex = makeGlyphTexture(label, accents[i % accents.length]);
+      const tinted = accents[i % accents.length] !== white;
       const mat = new THREE.MeshBasicMaterial({
         map: tex, transparent: true, depthWrite: false,
-        opacity: 0.24 + Math.random() * 0.34
+        opacity: (tinted ? 0.34 : 0.22) + Math.random() * 0.3
       });
       const w = narrow ? 0.44 + Math.random() * 0.3 : 0.62 + Math.random() * 0.58;
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, w), mat);
@@ -257,40 +257,6 @@ class Board {
     scene.add(this.dust);
 
     this.cameraLook = new THREE.Vector3(0, 0.05, 0);
-  }
-
-  buildFigure() {
-    const group = new THREE.Group();
-    const bump = lowPower ? null : makeNoiseBump();
-
-    const profile = [
-      [0.0, 0.0], [0.5, 0.01], [0.62, 0.09], [0.68, 0.26], [0.69, 0.55],
-      [0.63, 0.82], [0.58, 1.02], [0.6, 1.2], [0.68, 1.36], [0.72, 1.46],
-      [0.64, 1.55], [0.46, 1.62], [0.26, 1.66], [0.0, 1.67]
-    ].map(([x, y]) => new THREE.Vector2(x, y));
-
-    const bodyMat = lowPower
-      ? new THREE.MeshLambertMaterial({ color: 0x0a0b09 })
-      : new THREE.MeshStandardMaterial({
-          color: 0x0a0b09, roughness: 0.94, metalness: 0.02,
-          bumpMap: bump || undefined, bumpScale: 0.012
-        });
-    const body = new THREE.Mesh(new THREE.LatheGeometry(profile, 64), bodyMat);
-    group.add(body);
-
-    const headMat = lowPower
-      ? new THREE.MeshLambertMaterial({ color: 0xe4ddcb })
-      : new THREE.MeshStandardMaterial({
-          color: 0xe4ddcb, roughness: 0.9, metalness: 0.0,
-          bumpMap: bump || undefined, bumpScale: 0.02
-        });
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 42, 34), headMat);
-    head.scale.set(1.0, 1.16, 0.98);
-    head.position.set(0.02, 1.83, 0.01);
-    group.add(head);
-
-
-    return group;
   }
 
   bind() {
@@ -347,12 +313,6 @@ class Board {
     this.camera.position.z += (z - this.camera.position.z) * 0.08;
     this.camera.lookAt(this.cameraLook);
 
-    // figure breathing + gaze
-    if (!reduceMotion) {
-      this.figure.position.y = -1.72 + Math.sin(t * 0.7) * 0.012;
-      this.figure.rotation.y = -0.18 + this.pointer.x * 0.06;
-      this.figure.rotation.z = Math.sin(t * 0.5) * 0.006;
-    }
 
     // glyph drift
     this.glyphs.rotation.y = this.pointer.x * 0.05 + p * 0.07;
@@ -376,6 +336,95 @@ class Board {
     this.renderer.render(this.scene, this.camera);
   }
 }
+
+/* ============================================================
+   1b. THE CHALK FIELD — notation drifting behind the page
+   ============================================================ */
+
+function initChalkField() {
+  const field = document.getElementById('chalk-field');
+  if (!field) return;
+
+  // deterministic scatter: the same board every visit
+  let seed = 20260419;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const marks = [
+    ['dx/dt', 0], ['∫₀¹ f(x)dx', 1], ['λ', 2], ['θ', 0], ['∇×F', 3],
+    ['∑', 1], ['√2', 0], ['e^{iπ}+1=0', 2], ['P(A|B)', 0], ['lim n→∞', 1],
+    ['π', 0], ['Δ', 3], ['∂f/∂x', 2], ['∞', 0], ['sin²x + cos²x = 1', 1],
+    ['{ }', 2], ['=>', 0], ['async', 3], ['git push', 1], ['0x1F', 0],
+    ['O(n log n)', 2], ['</>', 0], ['npm run build', 1], ['SELECT *', 3],
+    ['y = mx + b', 0], ['x ∈ ℝ', 2], ['1e-6', 1], ['loop()', 0],
+    ['Σ 1/n² = π²/6', 3], ['const x =', 2], ['argmax', 0], ['∂/∂t', 1]
+  ];
+  const tones = ['var(--ink)', 'var(--yellow)', 'var(--blue)', 'var(--red)'];
+
+  const wide = window.innerWidth >= 861;
+  const total = wide ? marks.length : 14;
+  const cols = wide ? 5 : 2;
+  const rows = Math.ceil(total / cols);
+
+  const groups = [0, 1, 2].map((k) => {
+    const g = document.createElement('div');
+    g.className = 'cf-group cf-group--' + ['a', 'b', 'c'][k];
+    field.appendChild(g);
+    return g;
+  });
+
+  for (let i = 0; i < total; i++) {
+    const [label, tone] = marks[i];
+    const el = document.createElement('span');
+    el.className = 'cf' + (/[a-z]{4}/i.test(label) ? ' cf--mono' : '');
+    const big = i % 9 === 0;
+    const size = wide
+      ? (big ? 38 + rnd() * 18 : 15 + rnd() * 16)
+      : (big ? 26 + rnd() * 8 : 13 + rnd() * 11);
+    el.textContent = label;
+    el.style.setProperty('--x', ((i % cols) + 0.08 + rnd() * 0.84) / cols * 100 + '%');
+    el.style.setProperty('--y', ((Math.floor(i / cols)) + 0.08 + rnd() * 0.84) / rows * 100 + '%');
+    el.style.setProperty('--s', size.toFixed(0) + 'px');
+    el.style.setProperty('--r', ((rnd() - 0.5) * 22).toFixed(1) + 'deg');
+    el.style.setProperty('--tone', tones[tone % tones.length]);
+    el.style.setProperty('--o', (big ? 0.05 : 0.07 + rnd() * 0.09).toFixed(3));
+    groups[tone % groups.length].appendChild(el);
+  }
+
+  // depth: the field leans with the pointer and slides a little with the page
+  let mx = 0;
+  let my = 0;
+  let sy = 0;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    field.style.transform = `translate3d(${mx.toFixed(1)}px, ${(my + sy).toFixed(1)}px, 0)`;
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(paint);
+  };
+
+  if (wide && !reduceMotion) {
+    window.addEventListener('pointermove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 20;
+      my = (e.clientY / window.innerHeight - 0.5) * 12;
+      queue();
+    }, { passive: true });
+  }
+  if (!reduceMotion) {
+    window.addEventListener('scroll', () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      sy = -(Math.min(1, window.scrollY / max)) * 46;
+      queue();
+    }, { passive: true });
+  }
+}
+
+initChalkField();
 
 let board = null;
 function bootBoard() {
