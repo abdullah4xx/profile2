@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abdullah — Full-Stack &amp; Agentic AI Developer</title>
+<meta name="description" content="Abdullah is a full-stack and agentic AI developer. Built on a chalkboard, shipped from Linux — Android apps, agent tooling, and the glue between them." />
+<meta name="theme-color" content="#0c0d0b" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="chalk-edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.85" numOctaves="3" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="chalk-rough" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feGaussianBlur in="d" stdDeviation="0.22" />
+    </filter>
+  </defs>
+</svg>
+
+<header class="site-head" id="site-head">
+  <a class="site-head__mark" href="#top" aria-label="Abdullah, back to top">abdullah</a>
+  <nav class="site-head__nav" aria-label="Sections">
+    <a href="#method">Method</a>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#agents">Agents</a>
+  </nav>
+  <a class="site-head__cta" href="#contact">Say hello</a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__stage">
+      <canvas id="board" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__vignette" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="eyebrow">Full-stack &amp; agentic AI developer</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line">Built on a</span>
+          <span class="line chalk-word">chalkboard.</span>
+          <span class="line">Shipped from</span>
+          <span class="line chalk-word">Linux.</span>
+        </h1>
+        <p class="hero__lede">I'm Abdullah. I build small, useful tools — Android apps, agent tooling, and the glue between them — then use them until they're right.</p>
+        <div class="hero__meta">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Kotlin · TypeScript · Python · Linux</span>
+        </div>
+      </div>
+      <div class="hero__foot">
+        <span class="hero__hint">Scroll — the board is live</span>
+        <span class="hero__coord">33.5°N&nbsp;&nbsp;31.2°E</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="statement" aria-labelledby="statement-title">
+    <div class="statement__inner">
+      <p class="eyebrow">01 — Method</p>
+      <h2 class="statement__title" id="statement-title">
+        <span>Ship it.</span>
+        <span>Use it.</span>
+        <span class="muted">Fix what breaks.</span>
+        <span>Ship again.</span>
+      </h2>
+      <div class="statement__note">
+        <p>Improvement comes from use, not from rewriting. Every project on this page started as a scribble about something that annoyed me — and ended as something I open every day.</p>
+      </div>
+    </div>
+    <div class="statement__rule" aria-hidden="true"></div>
+  </section>
+
+  <!-- METHOD / SCROLL STORY -->
+  <section class="method" id="method" aria-labelledby="method-title">
+    <div class="method__sticky">
+      <div class="method__top">
+        <p class="eyebrow">02 — From chalk to code</p>
+        <h2 class="method__title" id="method-title">The drawing has to become a system.</h2>
+      </div>
+
+      <div class="method__body">
+        <div class="method__figure" id="method-figure" aria-hidden="true">
+          <!-- STEP 1 -->
+          <figure class="figure is-on" data-step="0">
+            <svg viewBox="0 0 640 480" role="presentation">
+              <g class="chalk">
+                <path d="M120 330 C 150 300 180 250 230 250 C 280 250 300 300 330 300 C 360 300 380 260 410 260 C 440 260 460 300 500 300" />
+                <path d="M120 360 C 160 350 190 340 230 345 C 270 350 300 365 340 360 C 380 355 420 340 500 350" />
+                <circle cx="250" cy="180" r="42" />
+                <path d="M208 180 h84 M250 138 v84" />
+                <path d="M430 155 l30 -28 M430 155 l30 28 M460 127 v56" />
+                <text x="150" y="430">what annoys me →</text>
+                <path d="M300 420 q 40 -30 80 0 q 40 30 80 0" />
+              </g>
+              <g class="precise">
+                <rect x="120" y="230" width="360" height="150" rx="6" />
+                <path d="M120 268 h360" />
+                <circle cx="142" cy="249" r="5" />
+                <circle cx="160" cy="249" r="5" />
+                <path d="M150 300 h120 M150 324 h180 M150 348 h90" />
+                <path d="M510 305 h70 M545 270 v70" />
+              </g>
+            </svg>
+            <figcaption><span>Fig. 01</span> The scribble</figcaption>
+          </figure>
+          <!-- STEP 2 -->
+          <figure class="figure" data-step="1">
+            <svg viewBox="0 0 640 480" role="presentation">
+              <g class="chalk">
+                <text x="150" y="140">f(x) = cost / time</text>
+                <text x="150" y="196">λ → 0</text>
+                <path d="M150 230 q 60 -80 120 0 q 60 80 120 0 q 60 -80 120 0" />
+                <path d="M150 350 l 40 40 l 60 -90 l 50 70 l 70 -110" />
+                <circle cx="470" cy="360" r="34" />
+                <path d="M436 360 h68" />
+              </g>
+              <g class="precise">
+                <path d="M120 380 h400 M120 380 V120" />
+                <path d="M120 320 C 180 320 200 200 260 200 C 320 200 332 298 390 298 C 440 298 470 210 520 210" />
+                <path d="M120 360 h60 M150 330 v60" />
+                <circle cx="260" cy="200" r="6" />
+                <circle cx="390" cy="298" r="6" />
+                <path d="M260 200 v-26 M390 298 v-26" />
+              </g>
+            </svg>
+            <figcaption><span>Fig. 02</span> The constraints</figcaption>
+          </figure>
+          <!-- STEP 3 -->
+          <figure class="figure" data-step="2">
+            <svg viewBox="0 0 640 480" role="presentation">
+              <g class="chalk">
+                <rect x="160" y="120" width="180" height="90" rx="4" />
+                <rect x="160" y="270" width="180" height="90" rx="4" />
+                <rect x="400" y="195" width="140" height="90" rx="4" />
+                <path d="M340 165 C 400 165 400 200 400 225 M340 315 C 400 315 400 280 400 255" />
+                <text x="190" y="176">UI</text>
+                <text x="190" y="326">STATE</text>
+                <text x="430" y="250">DISK</text>
+                <path d="M470 120 q 60 60 0 120" />
+              </g>
+              <g class="precise">
+                <rect x="150" y="110" width="200" height="100" rx="8" />
+                <rect x="150" y="260" width="200" height="100" rx="8" />
+                <rect x="400" y="185" width="150" height="100" rx="8" />
+                <path d="M350 160 H 375 V 235 H 400 M350 310 H 375 V 265 H 400" />
+                <path d="M176 150 h60 M176 300 h60" />
+              </g>
+            </svg>
+            <figcaption><span>Fig. 03</span> The structure</figcaption>
+          </figure>
+          <!-- STEP 4 -->
+          <figure class="figure" data-step="3">
+            <svg viewBox="0 0 640 480" role="presentation">
+              <g class="chalk">
+                <rect x="210" y="70" width="150" height="300" rx="22" />
+                <path d="M270 92 h30" />
+                <circle cx="285" cy="330" r="9" />
+                <path d="M235 140 h100 M235 165 h70" />
+                <path d="M235 210 h100 M235 232 h90 M235 254 h60" />
+                <path d="M420 130 q 60 40 0 80 q -60 40 0 80" />
+                <text x="410" y="330">ships</text>
+              </g>
+              <g class="precise">
+                <rect x="205" y="65" width="160" height="310" rx="26" />
+                <path d="M265 88 h40" />
+                <circle cx="285" cy="340" r="8" />
+                <rect x="230" y="130" width="110" height="34" rx="5" />
+                <rect x="230" y="180" width="110" height="34" rx="5" />
+                <rect x="230" y="230" width="70" height="34" rx="5" />
+                <path d="M420 150 h98 M420 230 h98 M420 310 h60" />
+                <circle cx="518" cy="150" r="5" />
+                <circle cx="518" cy="230" r="5" />
+              </g>
+            </svg>
+            <figcaption><span>Fig. 04</span> The shipped thing</figcaption>
+          </figure>
+        </div>
+
+        <div class="method__steps">
+          <article class="step is-on" data-step="0">
+            <span class="step__num">01</span>
+            <h3>Draft</h3>
+            <p>Every project starts as a scribble: what's annoying, what's missing, what is the smallest thing that fixes it. No architecture yet — just the shape of the problem.</p>
+          </article>
+          <article class="step" data-step="1">
+            <span class="step__num">02</span>
+            <h3>Shape</h3>
+            <p>Then the scribble meets constraints: battery, bandwidth, offline, Arabic on a right-to-left screen. The real design is what survives those numbers.</p>
+          </article>
+          <article class="step" data-step="2">
+            <span class="step__num">03</span>
+            <h3>Build</h3>
+            <p>Chalk becomes structure: data in one place, state in another, edges going one direction. If the drawing can't answer where a value lives, it isn't ready to code.</p>
+          </article>
+          <article class="step" data-step="3">
+            <span class="step__num">04</span>
+            <h3>Ship</h3>
+            <p>It runs on a phone, on a desktop, on my machine. Then I use it — and the next version comes from what breaks in my hand, not from a roadmap.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="method__rail" aria-hidden="true">
+        <span class="rail__line"><i></i></span>
+        <span class="rail__label" id="rail-label">01 / Draft</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__head">
+      <p class="eyebrow">03 — Selected work</p>
+      <h2 class="work__title" id="work-title">Things I built because I needed them.</h2>
+      <p class="work__note">Small on purpose. Each one fixes a specific daily friction, and each one is public.</p>
+    </div>
+
+    <ol class="work__list">
+      <li class="project project--lead">
+        <a class="project__link" href="https://github.com/abdullah4xx/computer-use-mcp" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">01</span><span class="project__kind">Agent tooling · TypeScript</span></div>
+          <h3 class="project__name">computer-use-mcp</h3>
+          <p class="project__desc">A desktop an agent can drive. MCP tooling that gives an agent hands on a real machine — open, move, click, type — instead of talking about it.</p>
+          <div class="project__foot">
+            <span class="chip">MCP</span><span class="chip">TypeScript</span><span class="chip">Desktop automation</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project">
+        <a class="project__link" href="https://github.com/abdullah4xx/GlassTodo" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">02</span><span class="project__kind">Android · Kotlin</span></div>
+          <h3 class="project__name">GlassTodo</h3>
+          <p class="project__desc">A quiet task list for Android. Jetpack Compose, a home-screen widget, local-first SQLite, and optional Cloudflare sync — built RTL-first in Arabic.</p>
+          <div class="project__foot">
+            <span class="chip">Compose</span><span class="chip">Widget</span><span class="chip">D1 sync</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project">
+        <a class="project__link" href="https://github.com/abdullah4xx/QuotaManager" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">03</span><span class="project__kind">Networking · Python</span></div>
+          <h3 class="project__name">QuotaManager</h3>
+          <p class="project__desc">Splits a metered internet bundle fairly across a household. Each person gets an allowance, their devices share it, and every device they own is cut the moment it runs out.</p>
+          <div class="project__foot">
+            <span class="chip">Python</span><span class="chip">Per-device quota</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project">
+        <a class="project__link" href="https://github.com/abdullah4xx/Gitdesk" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">04</span><span class="project__kind">Android · Linux</span></div>
+          <h3 class="project__name">Gitdesk</h3>
+          <p class="project__desc">Turns an Android phone into a second display for Linux over a direct wired connection — no cloud, no lag, no extra hardware.</p>
+          <div class="project__foot">
+            <span class="chip">Kotlin</span><span class="chip">ADB</span><span class="chip">Low latency</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="project project--minor">
+        <a class="project__link" href="https://github.com/abdullah4xx/Wird" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">05</span><span class="project__kind">Android · Kotlin</span></div>
+          <h3 class="project__name">Wird</h3>
+          <p class="project__desc">A quiet tasbih counter that lives on your home screen.</p>
+          <div class="project__foot"><span class="project__arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </li>
+
+      <li class="project project--minor project--wide">
+        <a class="project__link" href="https://github.com/abdullah4xx/shulker-barrel" target="_blank" rel="noopener">
+          <div class="project__meta"><span class="project__index">06</span><span class="project__kind">Minecraft mod · Java</span></div>
+          <h3 class="project__name">Shulker Barrel</h3>
+          <p class="project__desc">A Fabric mod: a barrel that stores like a shulker box — 27 slots, contents kept on break.</p>
+          <div class="project__foot"><span class="project__arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </li>
+    </ol>
+
+    <a class="work__all" href="https://github.com/abdullah4xx?tab=repositories" target="_blank" rel="noopener">All repositories <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <!-- STACK -->
+  <section class="stack" id="stack" aria-labelledby="stack-title">
+    <div class="stack__head">
+      <p class="eyebrow">04 — Toolbox</p>
+      <h2 class="stack__title" id="stack-title">The tools I actually reach for.</h2>
+    </div>
+
+    <div class="stack__marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Kotlin</span><span>·</span><span>Jetpack Compose</span><span>·</span><span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>Linux</span><span>·</span><span>MCP</span><span>·</span><span>Cloudflare D1</span><span>·</span><span>Java</span><span>·</span><span>Dart</span><span>·</span>
+        <span>Kotlin</span><span>·</span><span>Jetpack Compose</span><span>·</span><span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>Linux</span><span>·</span><span>MCP</span><span>·</span><span>Cloudflare D1</span><span>·</span><span>Java</span><span>·</span><span>Dart</span><span>·</span>
+      </div>
+    </div>
+
+    <dl class="stack__grid">
+      <div class="layer">
+        <dt><span class="layer__id">L1</span> Android</dt>
+        <dd>Kotlin and Jetpack Compose. Home-screen widgets, local-first storage, and an eye on how it feels on an old phone.</dd>
+      </div>
+      <div class="layer">
+        <dt><span class="layer__id">L2</span> Agent tooling</dt>
+        <dd>TypeScript and Python. MCP servers, tool schemas, and loops that can actually stop.</dd>
+      </div>
+      <div class="layer">
+        <dt><span class="layer__id">L3</span> Web</dt>
+        <dd>TypeScript and JavaScript — interfaces that stay out of the way of the content.</dd>
+      </div>
+      <div class="layer">
+        <dt><span class="layer__id">L4</span> Infrastructure</dt>
+        <dd>Linux for everything, Cloudflare Workers and D1 when an app needs a small quiet backend.</dd>
+      </div>
+      <div class="layer">
+        <dt><span class="layer__id">L5</span> Elsewhere</dt>
+        <dd>Java for Minecraft mods, Dart when the screen should feel native on both sides.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- AGENTS -->
+  <section class="agents" id="agents" aria-labelledby="agents-title">
+    <div class="agents__head">
+      <p class="eyebrow">05 — Agentic systems</p>
+      <h2 class="agents__title" id="agents-title">An agent is a system, not a prompt.</h2>
+      <p class="agents__lede">I build with agents by building the loop around them. Tap a node to see what has to exist before the model is allowed to act.</p>
+    </div>
+
+    <div class="agents__body">
+      <div class="graph" role="group" aria-label="Agent system diagram">
+        <svg viewBox="0 0 560 420" class="graph__svg" aria-hidden="true">
+          <g class="graph__edges">
+            <path d="M150 110 L 280 210" />
+            <path d="M150 310 L 280 210" />
+            <path d="M280 210 L 420 130" />
+            <path d="M280 210 L 420 300" />
+            <path d="M150 110 L 150 310" />
+            <path d="M420 130 L 420 300" />
+          </g>
+          <g class="graph__nodes">
+            <g class="node" data-node="tools" tabindex="0" role="button" aria-label="Tools"><circle cx="150" cy="110" r="46" /><text x="150" y="115">TOOLS</text></g>
+            <g class="node" data-node="context" tabindex="0" role="button" aria-label="Context"><circle cx="150" cy="310" r="46" /><text x="150" y="315">STATE</text></g>
+            <g class="node node--core" data-node="loop" tabindex="0" role="button" aria-label="Loop"><circle cx="280" cy="210" r="58" /><text x="280" y="215">LOOP</text></g>
+            <g class="node" data-node="limits" tabindex="0" role="button" aria-label="Limits"><circle cx="420" cy="130" r="46" /><text x="420" y="135">LIMITS</text></g>
+            <g class="node" data-node="ship" tabindex="0" role="button" aria-label="Ship"><circle cx="420" cy="300" r="46" /><text x="420" y="305">SHIP</text></g>
+          </g>
+        </svg>
+        <div class="graph__readout" aria-live="polite">
+          <span class="graph__tag" id="graph-tag">TOOLS</span>
+          <p id="graph-copy">An agent is only as capable as what it can call. I write the tools first: small, typed, and honest about what they change.</p>
+        </div>
+      </div>
+
+      <ol class="agents__notes">
+        <li><span>01</span><p>Tools before prompts. If it can't be called safely, it shouldn't be described.</p></li>
+        <li><span>02</span><p>State it can read beats instructions it must remember.</p></li>
+        <li><span>03</span><p>Plan, act, observe, stop. The stop condition is design, not luck.</p></li>
+        <li><span>04</span><p>Every action gets a boundary: what it may touch, spend, and undo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <p class="eyebrow">06 — Off the board</p>
+    <div class="about__grid">
+      <div class="about__lead">
+        <h2 class="about__title" id="about-title">Eighteen, Egyptian, and mostly found at a terminal.</h2>
+        <figure class="about__diagram" aria-label="A loop: idea, code, bug, fix, ship, repeat">
+          <svg viewBox="0 0 420 300" role="img">
+            <g class="chalk">
+              <circle cx="200" cy="150" r="95" />
+              <circle class="dot" cx="200" cy="55" r="4" />
+              <circle class="dot" cx="290" cy="121" r="4" />
+              <circle class="dot" cx="256" cy="227" r="4" />
+              <circle class="dot" cx="144" cy="227" r="4" />
+              <circle class="dot" cx="110" cy="121" r="4" />
+            </g>
+            <g class="about__labels">
+              <text x="200" y="28" text-anchor="middle">idea</text>
+              <text x="322" y="114" text-anchor="middle">code</text>
+              <text x="276" y="256" text-anchor="middle">bug</text>
+              <text x="124" y="256" text-anchor="middle">fix</text>
+              <text x="78" y="114" text-anchor="middle">ship</text>
+              <text class="about__again" x="200" y="156" text-anchor="middle">repeat</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <div class="about__copy">
+        <p>I learned by shipping things people could actually install — a widget, a task list, a mod, a tool that lets an agent use a desktop. The pattern never changed: build the smallest version, live with it, then fix what annoys me.</p>
+        <p>I work with agents the same way I work with compilers: they're leverage, not magic. The thinking — what to build, what to refuse, what "done" means — stays mine.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot__top">
+    <div>
+      <p class="eyebrow">07 — Say hello</p>
+      <p class="foot__call">Building something small and stubborn?<br />Tell me about it.</p>
+    </div>
+    <ul class="foot__links">
+      <li><a href="mailto:abdullah684u@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/abdullah4xx" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://instagram.com/abdullah_4_s" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://reddit.com/user/abdullah4xx" target="_blank" rel="noopener">Reddit <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+  <div class="foot__word" aria-hidden="true">Abdullah</div>
+  <div class="foot__base">
+    <span>Built on a chalkboard. Shipped from Linux.</span>
+    <span>© 2026 Abdullah</span>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="assets/main.js" type="module"></script>
+</body>
+</html>
