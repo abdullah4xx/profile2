@@ -20,3 +20,7 @@ cd docs && python3 -m http.server 4173
 ```
 
 Everything runs from static files. No build step.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
